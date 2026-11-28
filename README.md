@@ -22,6 +22,8 @@ The app runs without an installer and uses Microsoft Edge WebView2 Runtime, whic
 2. Enter an overall image description in the right panel. To label object regions as characters, enter their region numbers.
 3. Select **Copy JSON** or **Save text** to export the generation prompt. The preview is formatted for readability. Both export options produce single-line JSON.
 
+Hold **Ctrl** and scroll over the canvas to zoom from 50% to 800%. Drag with the middle mouse button, or hold **Ctrl** and drag with the left button, to move the zoomed canvas. Click the zoom percentage to return to 100%. Right-click a text field to cut, copy, or paste. The generation JSON preview supports copying selected text.
+
 Use **Open layout JSON** and **Save layout JSON** to exchange editable version 1 layouts with the ComfyUI custom node. Set the same canvas width and height in ComfyUI before importing a layout. The desktop app saves the dimensions, overall description, and character region numbers in the layout file. In ComfyUI, enter these values in the corresponding nodes. When opening an older layout without dimensions in the desktop app, the editor starts from the current canvas size and expands it as needed to fit all regions. If you know the original image size, check and adjust the dimensions after import.
 
 ## Development

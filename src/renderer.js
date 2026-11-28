@@ -5,7 +5,7 @@ import { buildPrompt, isSize, readLayout, saveLayout } from './layout.js';
 
 const $ = id => document.getElementById(id);
 const strings = {
-  ja: { width:'幅', height:'高さ', open:'レイアウトJSONを開く', save:'レイアウトJSONを保存', heading:'プロンプト',
+  ja: { about:'バージョン情報', version:'バージョン', repository:'GitHubでリポジトリを開く', close:'閉じる', width:'幅', height:'高さ', open:'レイアウトJSONを開く', save:'レイアウトJSONを保存', heading:'プロンプト',
     caption:'画像全体の説明', characters:'キャラクターにする領域番号', characterHelp:'例：1, 3。領域番号は一覧で確認できます。文字領域は常にテキストです。',
     prompt:'生成用JSON', copy:'JSONをコピー', export:'テキスト保存', count:'領域',
     opened:'レイアウトを読み込みました。', legacy:'寸法情報のないレイアウトです。幅と高さを確認してください。',
@@ -16,7 +16,7 @@ const strings = {
     invalidSize:'幅と高さは64〜16384の16の倍数で指定してください。',
     shrink:'一部の領域が範囲外に出ます。切り詰めてサイズを変更しますか？',
     failed:'処理に失敗しました。' },
-  en: { width:'Width', height:'Height', open:'Open layout JSON', save:'Save layout JSON', heading:'Prompt',
+  en: { about:'About', version:'Version', repository:'View repository on GitHub', close:'Close', width:'Width', height:'Height', open:'Open layout JSON', save:'Save layout JSON', heading:'Prompt',
     caption:'Overall image description', characters:'Character region numbers', characterHelp:'Example: 1, 3. Use the region numbers in the list. Text regions remain text.',
     prompt:'Generation JSON', copy:'Copy JSON', export:'Save text', count:'regions',
     opened:'Layout loaded.', legacy:'This layout does not include dimensions. Check the width and height.',
@@ -101,9 +101,38 @@ async function run(action) {
   }
 }
 
+document.addEventListener('contextmenu', event => {
+  const field = event.composedPath().find(element =>
+    element instanceof HTMLTextAreaElement ||
+    (element instanceof HTMLInputElement && ['text', 'number'].includes(element.type))
+  );
+  if (!field || field.disabled) return;
+  event.preventDefault();
+  field.focus({ preventScroll: true });
+  run(() => invoke('show_text_menu', { locale, readOnly: field.readOnly }));
+}, true);
+
 $('width').onchange = $('height').onchange = () => run(resize);
 $('caption').oninput = $('characters').oninput = refresh;
 $('language').onchange = event => { $('status').textContent = ''; setLanguage(event.target.value); };
+$('about').onclick = () => run(async () => {
+  const [name, version, repository] = await invoke('about_info');
+  $('about-name').textContent = name;
+  $('about-version').textContent = version;
+  $('repository').href = repository;
+  $('about-error').hidden = true;
+  $('about-dialog').showModal();
+});
+$('repository').onclick = async event => {
+  event.preventDefault();
+  try {
+    await invoke('open_repository');
+    $('about-error').hidden = true;
+  } catch (error) {
+    $('about-error').textContent = strings[locale].failed + ' ' + String(error);
+    $('about-error').hidden = false;
+  }
+};
 $('open').onclick = () => run(async () => {
   const raw = await invoke('open_layout');
   if (raw === null) return;

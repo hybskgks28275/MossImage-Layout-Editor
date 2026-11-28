@@ -1,3 +1,5 @@
+param([string]$OutputDirectory)
+
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $root
@@ -8,7 +10,7 @@ try {
     }
 
     $version = (Get-Content -LiteralPath 'package.json' -Raw | ConvertFrom-Json).version
-    $dist = Join-Path $root 'dist'
+    $dist = if ($OutputDirectory) { $OutputDirectory } else { Join-Path $root 'dist' }
     $name = "MossImage-Layout-Editor-v$version-win32-x64"
     $archive = Join-Path $dist "$name.zip"
     if (Test-Path -LiteralPath $archive) {

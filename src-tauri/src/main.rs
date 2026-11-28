@@ -82,6 +82,46 @@ fn copy_prompt(window: WebviewWindow, text: String) -> CommandResult<()> {
 }
 
 #[tauri::command]
+async fn show_text_menu(window: WebviewWindow, locale: String, read_only: bool) -> CommandResult<()> {
+    let (cut, copy, paste) = if locale == "ja" {
+        ("切り取り", "コピー", "貼り付け")
+    } else {
+        ("Cut", "Copy", "Paste")
+    };
+    let mut builder = tauri::menu::MenuBuilder::new(&window);
+    if !read_only {
+        builder = builder.cut_with_text(cut);
+    }
+    builder = builder.copy_with_text(copy);
+    if !read_only {
+        builder = builder.paste_with_text(paste);
+    }
+    let menu = builder.build().map_err(|error| error.to_string())?;
+    window.popup_menu(&menu).map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+fn about_info(window: WebviewWindow) -> (String, String, &'static str) {
+    let package = window.package_info();
+    (package.name.clone(), package.version.to_string(), env!("CARGO_PKG_REPOSITORY"))
+}
+
+#[tauri::command]
+fn open_repository() -> CommandResult<()> {
+    use windows_sys::Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL};
+    let url: Vec<u16> = env!("CARGO_PKG_REPOSITORY").encode_utf16().chain(Some(0)).collect();
+    // Windows opens the fixed HTTPS address with the user's default browser.
+    let result = unsafe {
+        ShellExecuteW(std::ptr::null_mut(), windows_sys::w!("open"), url.as_ptr(),
+            std::ptr::null(), std::ptr::null(), SW_SHOWNORMAL)
+    };
+    if result as isize <= 32 {
+        return Err(format!("ShellExecuteW ({})", result as isize));
+    }
+    Ok(())
+}
+
+#[tauri::command]
 async fn confirm_resize(window: WebviewWindow, message: String) -> bool {
     window
         .dialog()
@@ -158,6 +198,9 @@ fn main() {
             save_layout,
             save_prompt,
             copy_prompt,
+            show_text_menu,
+            about_info,
+            open_repository,
             confirm_resize
         ])
         .run(tauri::generate_context!())
