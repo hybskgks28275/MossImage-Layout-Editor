@@ -17,7 +17,7 @@ export const english = {
   '選択領域を削除（Delete / Backspace）': 'Delete selected region (Delete / Backspace)',
   '位置と色をずらして複製': 'Duplicate with an offset and a different hue',
   'JSON読込': 'Import JSON', 'JSON保存': 'Export JSON', 'JSONは2MB以下にしてください': 'JSON must be 2 MB or smaller.',
-  '描画: 空き領域をドラッグ ／ 選択: ドラッグで移動・四隅でサイズ変更 ／ Alt＋クリックで重なりを順番に選択': 'Draw: drag on the canvas / Select: drag to move, corners to resize / Alt-click to cycle overlaps',
+  '描画: 空き領域をドラッグ ／ 選択: ドラッグで移動・四隅でサイズ変更 ／ Alt＋クリックで重なりを順番に選択 ／ 表示移動: 中ドラッグ・Ctrl＋左ドラッグ': 'Draw: drag on the canvas / Select: drag to move, corners to resize / Alt-click to cycle overlaps / Pan: middle-drag or Ctrl + left-drag',
   '一覧から背面の領域も選択できます': 'Use the list to select regions behind others.',
   '文字領域を選択すると編集できます': 'Select a text region to edit its text.',
   '最大512領域です': 'A maximum of 512 regions is supported.',

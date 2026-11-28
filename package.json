@@ -1,7 +1,7 @@
 {
   "name": "mossimage-layout-editor",
   "productName": "MossImage Layout Editor",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Standalone MOSS-Image bounding box and prompt editor",
   "license": "MIT",
   "type": "module",

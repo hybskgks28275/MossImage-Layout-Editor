@@ -2,7 +2,7 @@ import {resolveLocale,translate,english} from './i18n.js';
 import {emptyState,normalize,clamp,hits,cycleHit,snap,shiftedColor} from './model.js';
 const NS='http://www.w3.org/2000/svg';
 const colors=['#69d2ff','#ffb86b','#ab9aff','#74e0ad','#ff8dab'];
-const style=`:host{display:block;height:100%;color:#e6edf7;font:13px system-ui,sans-serif}*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit;background:#263348;border:1px solid #50617a;border-radius:5px;padding:5px}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#3c5877}button:disabled{opacity:.45;cursor:default}label{display:flex;gap:5px;align-items:center}input[type=number]{width:65px}input[type=checkbox]{width:auto}textarea{width:100%;resize:vertical;min-height:46px}.root{height:100%;display:flex;flex-direction:column;background:#151f2f;border:1px solid #46556b;border-radius:8px;padding:10px;gap:8px;overflow:auto}.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.main{display:grid;grid-template-columns:minmax(200px,1fr) 205px;gap:10px;flex:1;min-height:330px}.stage{display:flex;align-items:center;justify-content:center;background:#0a101a;min-width:0;min-height:240px;overflow:hidden}svg{display:block;width:100%;height:100%;max-height:var(--moss-canvas-max-height,600px);touch-action:none;user-select:none}.side{display:flex;flex-direction:column;gap:8px;min-width:0}.list{height:135px;overflow:auto;background:#111927;border:1px solid #46556b;border-radius:4px}.row{display:block;width:100%;text-align:left;border:0;border-radius:0;font-size:12px;white-space:pre-line}.row[aria-pressed=true]{box-shadow:inset 3px 0 #69d2ff}.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fields label{justify-content:space-between;min-width:0;font-size:12px}.fields input[type=number]{width:58px;min-width:0;flex:1}.muted{color:#adbbcf;font-size:11px}.error{color:#ffadad;min-height:16px}.wide{width:100%}@media(max-width:540px){.main{grid-template-columns:1fr}.list{height:90px}}`;
+const style=`:host{display:block;height:100%;color:#e6edf7;font:13px system-ui,sans-serif}*{box-sizing:border-box}button,input,select,textarea{font:inherit;color:inherit;background:#263348;border:1px solid #50617a;border-radius:5px;padding:5px}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#3c5877}button:disabled{opacity:.45;cursor:default}label{display:flex;gap:5px;align-items:center}input[type=number]{width:65px}input[type=checkbox]{width:auto}textarea{width:100%;resize:vertical;min-height:46px}.root{height:100%;display:flex;flex-direction:column;background:#151f2f;border:1px solid #46556b;border-radius:8px;padding:10px;gap:8px;overflow:auto}.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.main{display:grid;grid-template-columns:minmax(200px,1fr) clamp(240px,32%,340px);gap:10px;flex:1;min-height:330px}.stage{display:flex;align-items:center;justify-content:center;background:#0a101a;min-width:0;min-height:240px;overflow:hidden}svg{display:block;width:100%;height:100%;max-height:var(--moss-canvas-max-height,600px);touch-action:none;user-select:none}.side{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:8px;min-width:0}.list{flex-shrink:0;height:135px;overflow:auto;background:#111927;border:1px solid #46556b;border-radius:4px}.row{display:block;width:100%;text-align:left;border:0;border-radius:0;font-size:12px;white-space:pre-line}.row[aria-pressed=true]{box-shadow:inset 3px 0 #69d2ff}.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fields label{justify-content:space-between;min-width:0;font-size:12px}.fields input[type=number]{width:58px;min-width:0;flex:1}.muted{color:#adbbcf;font-size:11px}.error{color:#ffadad;min-height:16px}.wide{width:100%}@media(max-width:540px){.main{grid-template-columns:1fr}.list{height:90px}}`;
 function rawEl(tag,text,props={}) {const e=document.createElement(tag);if(text)e.textContent=text;Object.assign(e,props);return e;}
 function svg(tag,attrs={}) {const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;}
 export function createEditor({width=1024,height=1024,onChange=()=>{},locale='en',showFileActions=true}={}) {
@@ -21,7 +21,7 @@ export function createEditor({width=1024,height=1024,onChange=()=>{},locale='en'
     return element;
   }
   const host=el('div',null,{tabIndex:0}); const shadow=host.attachShadow({mode:'open'}); shadow.append(el('style',style));
-  shadow.append(el('style',`input[type=color]{width:38px;height:30px;padding:2px;cursor:pointer;flex-shrink:0}.color-row{display:flex;gap:8px;align-items:center;height:30px;flex:0 0 30px}.color-row input[type=text]{width:88px;min-width:0}.side textarea{height:46px;min-height:46px;flex:0 0 46px;resize:none}.selection-info{height:32px;flex:0 0 32px;line-height:16px;overflow:hidden}.grid-colors{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.grid-colors label{font-size:12px}`));
+  shadow.append(el('style',`input[type=color]{width:38px;height:30px;padding:2px;cursor:pointer;flex-shrink:0}.color-row{display:flex;gap:8px;align-items:center;height:30px;flex:0 0 30px}.color-row input[type=text]{width:88px;min-width:0}.side textarea{height:6lh;min-height:6lh;line-height:1.5;box-sizing:content-box;width:auto;flex:none;resize:vertical}.selection-info{height:32px;flex:0 0 32px;line-height:16px;overflow:hidden}.grid-colors{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.grid-colors label{font-size:12px}`));
   const root=el('div',null,{className:'root'});shadow.append(root);
   let state=emptyState(), selected=null, mode='select', drag=null, bg=null;
   const history=[JSON.stringify(state)]; let cursor=0,inputSource=null;
@@ -74,7 +74,7 @@ export function createEditor({width=1024,height=1024,onChange=()=>{},locale='en'
     button(filebar,'JSON読込',()=>file.click());file.onchange=async()=>{try{const f=file.files[0];if(!f)return;if(f.size>2e6)throw Error('JSONは2MB以下にしてください');state=normalize(await f.text(),width,height);selected=null;commit();}catch(e){showError(e.message);}finally{file.value='';}};
     button(filebar,'JSON保存',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=el('a',null,{href:url,download:'moss-layout.json'});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
   }
-  root.append(el('div','描画: 空き領域をドラッグ ／ 選択: ドラッグで移動・四隅でサイズ変更 ／ Alt＋クリックで重なりを順番に選択',{className:'muted'}));
+  root.append(el('div','描画: 空き領域をドラッグ ／ 選択: ドラッグで移動・四隅でサイズ変更 ／ Alt＋クリックで重なりを順番に選択 ／ 表示移動: 中ドラッグ・Ctrl＋左ドラッグ',{className:'muted'}));
   const error=el('div',null,{className:'error',role:'status'});root.append(error);
   let lastError=null;
   function showError(message,loading=false){lastError={message,loading};error.textContent=loading?t('読込エラー: {message}',{message:t(message)}):t(message);}
@@ -100,8 +100,38 @@ export function createEditor({width=1024,height=1024,onChange=()=>{},locale='en'
     colorEnabled.checked=!!b?.palette.length;regionColor.value=color;regionHex.value=b?.palette[0]??'';
     percent.textContent=b?t('幅 {width}% · 高さ {height}%',{width:(b.width/width*100).toFixed(1),height:(b.height/height*100).toFixed(1)}):t('一覧から背面の領域も選択できます');paint();
   }
+  let zoom = 1;
+  let pan = null;
+  let viewX = 0, viewY = 0;
+  const resetZoom = button(bar, '100%', () => {
+    zoom = 1;
+    updateViewport();
+  });
+  function updateViewport() {
+    const margin = Math.max(width, height) * .045;
+    const fullWidth = width + 2 * margin, fullHeight = height + 2 * margin;
+    const w = fullWidth / zoom, h = fullHeight / zoom;
+    const bounded = (value, space) => clamp(value, Math.min(0, space) - margin, Math.max(0, space) - margin);
+    viewX = bounded(viewX, fullWidth - w);
+    viewY = bounded(viewY, fullHeight - h);
+    canvas.setAttribute('viewBox', [viewX, viewY, w, h].join(' '));
+    resetZoom.textContent = Math.round(zoom * 100) + '%';
+    resetZoom.title = language === 'ja' ? '表示倍率を100%に戻す' : 'Reset zoom to 100%';
+  }
+  canvas.addEventListener('wheel', event => {
+    if (!event.ctrlKey) return;
+    event.preventDefault();
+    if (drag || pan || !event.deltaY) return;
+    const step = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+    const next = clamp(zoom * Math.exp(-event.deltaY * step * .002), .5, 8);
+    const anchor = new DOMPoint(event.clientX, event.clientY).matrixTransform(canvas.getScreenCTM().inverse());
+    viewX = anchor.x + (viewX - anchor.x) * zoom / next;
+    viewY = anchor.y + (viewY - anchor.y) * zoom / next;
+    zoom = next;
+    updateViewport();
+  }, {passive: false});
   function paint(){
-    const margin=Math.max(width,height)*.045,unit=Math.max(width,height)/1024;canvas.setAttribute('viewBox',`${-margin} ${-margin} ${width+margin*2} ${height+margin*2}`);canvas.replaceChildren();
+    const margin=Math.max(width,height)*.045,unit=Math.max(width,height)/1024;updateViewport();canvas.replaceChildren();
     canvas.append(svg('rect',{width,height,fill:state.grid.background}));if(bg)canvas.append(svg('image',{href:bg,width,height,preserveAspectRatio:'none',opacity:.65}));
     const {cols:c,rows:r}=state.grid;
     for(let y=0;y<r;y++)for(let x=0;x<c;x++)if((x+y)%2===0)canvas.append(svg('rect',{x:x*width/c,y:y*height/r,width:width/c,height:height/r,fill:state.grid.alternate,opacity:bg?.18:1,'pointer-events':'none'}));
@@ -128,6 +158,16 @@ export function createEditor({width=1024,height=1024,onChange=()=>{},locale='en'
   function point(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(canvas.getScreenCTM().inverse());return {x:clamp(p.x,0,width),y:clamp(p.y,0,height)};}
   function snapped(p){return {x:snap(p.x,width,state.grid.cols,state.grid.snap),y:snap(p.y,height,state.grid.rows,state.grid.snap)};}
   canvas.onpointerdown=e=>{
+    if (pan || drag) return;
+    if (e.button === 1 || (e.button === 0 && e.ctrlKey)) {
+      e.preventDefault();
+      if (zoom === 1) return;
+      const transform = canvas.getScreenCTM();
+      pan = { id: e.pointerId, x: e.clientX, y: e.clientY, scale: transform.a };
+      canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor = 'grabbing';
+      return;
+    }
     if(e.button!==0)return;e.preventDefault();host.focus({preventScroll:true});const p=point(e),handle=e.target.getAttribute('data-handle');
     if(e.altKey){selected=cycleHit(state.boxes,p.x,p.y,selected);mode='select';render();return;}
     if(mode==='draw'){if(state.boxes.length>=512){showError('最大512領域です');return;}const q=snapped(p),b={id:crypto.randomUUID(),x:Math.min(q.x,width-1),y:Math.min(q.y,height-1),width:1,height:1,type:'obj',text:'',desc:'',palette:[]};state.boxes.push(b);selected=b.id;drag={kind:'draw',start:{x:b.x,y:b.y},before:history[cursor]};}
@@ -135,13 +175,29 @@ export function createEditor({width=1024,height=1024,onChange=()=>{},locale='en'
     canvas.setPointerCapture(e.pointerId);render();
   };
   canvas.onpointermove=e=>{
+    if (pan && e.pointerId === pan.id) {
+      viewX -= (e.clientX - pan.x) / pan.scale;
+      viewY -= (e.clientY - pan.y) / pan.scale;
+      pan.x = e.clientX;
+      pan.y = e.clientY;
+      updateViewport();
+      return;
+    }
     if(!drag)return;const p=point(e),b=active();if(!b)return;
     if(drag.kind==='move'){const d=drag.box;b.x=clamp(snap(d.x+p.x-drag.start.x,width,state.grid.cols,state.grid.snap),0,width-d.width);b.y=clamp(snap(d.y+p.y-drag.start.y,height,state.grid.rows,state.grid.snap),0,height-d.height);}
     else {const q=snapped(p);let x0,y0,x1,y1;if(drag.kind==='draw'){x0=drag.start.x;y0=drag.start.y;x1=q.x;y1=q.y;}else{const d=drag.box;x0=d.x;y0=d.y;x1=d.x+d.width;y1=d.y+d.height;if(drag.handle.includes('w'))x0=q.x;else x1=q.x;if(drag.handle.includes('n'))y0=q.y;else y1=q.y;}b.x=Math.min(x0,x1);b.y=Math.min(y0,y1);b.width=Math.max(1,Math.abs(x1-x0));b.height=Math.max(1,Math.abs(y1-y0));b.x=clamp(b.x,0,width-b.width);b.y=clamp(b.y,0,height-b.height);}
     render();
   };
-  canvas.onpointerup=e=>{if(!drag)return;const wasDraw=drag.kind==='draw';drag=null;if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);if(wasDraw)mode='select';commit();};
-  canvas.onpointercancel=()=>{if(drag){state=JSON.parse(drag.before);drag=null;selected=null;render();}};
+  function finishPan(event) {
+    if (!pan || pan.id !== event.pointerId) return false;
+    pan = null;
+    canvas.style.removeProperty('cursor');
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    return true;
+  }
+  canvas.addEventListener('lostpointercapture', finishPan);
+  canvas.onpointerup=e=>{if(finishPan(e)||!drag)return;const wasDraw=drag.kind==='draw';drag=null;if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);if(wasDraw)mode='select';commit();};
+  canvas.onpointercancel=e=>{if(finishPan(e))return;if(drag){state=JSON.parse(drag.before);drag=null;selected=null;render();}};
   host.addEventListener('keydown',e=>{
     e.stopPropagation();
     const editing=e.composedPath().some(target=>target instanceof Element&&(target.matches('input,textarea,select,[role="textbox"]')||target.isContentEditable));
@@ -168,5 +224,5 @@ export function createEditor({width=1024,height=1024,onChange=()=>{},locale='en'
       if(!saved||saved.width!==width||saved.height!==height||saved.value!==JSON.stringify(state))return false;
       history.splice(0,history.length,...saved.history);cursor=saved.cursor;selected=saved.selected;mode=saved.mode;render();return true;
     },
-    setLocale(value){const next=resolveLocale(value);if(next===language)return;language=next;host.setAttribute('lang',language);for(const update of bindings)update();render();if(lastError)showError(lastError.message,lastError.loading);},get value(){return JSON.stringify(state);},setValue(raw){try{state=normalize(raw,width,height);selected=null;history.splice(0,history.length,JSON.stringify(state));cursor=0;render();}catch(e){showError(e.message,true);}},setDimensions(w,h){if(w===width&&h===height)return;width=w;height=h;state=normalize(state,width,height);history.splice(0,history.length,JSON.stringify(state));cursor=0;onChange(JSON.stringify(state));render();},setBackground(url){bg=url;paint();},destroy(){if(drag){state=JSON.parse(drag.before);drag=null;}host.remove();}};
+    setLocale(value){const next=resolveLocale(value);if(next===language)return;language=next;host.setAttribute('lang',language);for(const update of bindings)update();render();if(lastError)showError(lastError.message,lastError.loading);},get value(){return JSON.stringify(state);},setValue(raw){try{state=normalize(raw,width,height);zoom=1;selected=null;history.splice(0,history.length,JSON.stringify(state));cursor=0;render();}catch(e){showError(e.message,true);}},setDimensions(w,h){if(w===width&&h===height)return;zoom=1;width=w;height=h;state=normalize(state,width,height);history.splice(0,history.length,JSON.stringify(state));cursor=0;onChange(JSON.stringify(state));render();},setBackground(url){bg=url;paint();},destroy(){if(drag){state=JSON.parse(drag.before);drag=null;}host.remove();}};
 }
